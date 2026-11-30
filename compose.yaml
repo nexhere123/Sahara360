@@ -1,0 +1,17 @@
+services:
+  sahara360:
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      PORT: "8000"
+      SAHARA_DB: /app/data/sahara.sqlite3
+    volumes:
+      - sahara_data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/health', timeout=3)"]
+      interval: 20s
+      timeout: 5s
+      retries: 3
+volumes:
+  sahara_data:
